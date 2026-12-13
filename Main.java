@@ -2,24 +2,17 @@
 public class Main {
 
 	public static void main(String[] args) {
-		Player alpha = new Player("Alpha", 100, 1, 0, 5);
-		Player beta = new Player("Beta", 80, 2, 150, 10);
+		Player p1 = new Player("p1", 80, 5, 34, 15);
+		Player p2 = new Player("p1", 100, 2, 45, 2);
 		Enemy goblin = new Enemy("Goblin", 10, 1, 10, 10);
-		alpha.gainXp(1000);
-		alpha.levelUp();
-		goblin.attack(alpha);
-		alpha.attack(goblin);
-		alpha.playerStats();
-		beta.playerStats();
-		goblin.enemyStats();
-
+		System.out.println(p1.equals(p2));
 	}
 }
 
 //Player's class
 class Player {
-	String name;
-	double hp;
+	private String name;
+	private double hp;
 	int level;
 	int xp;
 	double damage;
@@ -30,6 +23,23 @@ class Player {
 		this.level = level;
 		this.xp = xp;
 		this.damage = damage;
+		if (this.hp < 0) {
+			this.hp = 0;
+		}
+	}
+
+	@Override
+	public boolean equals(Object other) {
+		Player p = (Player) other;
+		return (name.equals(p.name)) && (hp == p.hp) && (level == p.level) && (xp == p.xp) && (damage == p.damage);
+	}
+
+	String getName() {
+		return name;
+	}
+
+	double getHp() {
+		return hp;
 	}
 
 	void gainXp(int amount) {
@@ -63,7 +73,7 @@ class Player {
 		death();
 	}
 
-	boolean isAlive() {
+	public boolean isAlive() {
 		if (hp <= 0) {
 			return false;
 		} else {
@@ -71,7 +81,7 @@ class Player {
 		}
 	}
 
-	void death() {
+	private void death() {
 		if (hp <= 0) {
 			System.out.println(name + " has died!");
 		}
@@ -104,7 +114,7 @@ class Enemy {
 
 	void attack(Player target) {
 		target.takeDamage(damage);
-		System.out.println(target.name + " took " + damage + " damage!");
+		System.out.println(target.getName() + " took " + damage + " damage!");
 	}
 
 	void takeDamage(double damage) {
@@ -115,7 +125,7 @@ class Enemy {
 		death();
 	}
 
-	boolean isAlive() {
+	public boolean isAlive() {
 		if (hp <= 0) {
 			return false;
 		} else {
@@ -123,7 +133,7 @@ class Enemy {
 		}
 	}
 
-	void death() {
+	private void death() {
 		if (hp <= 0) {
 			System.out.println(name + " has died!");
 		}
